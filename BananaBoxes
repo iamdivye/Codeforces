@@ -1,0 +1,24 @@
+import java.util.Scanner;
+
+public class BananaBoxes {
+    public static void main(String[] args) {
+        Scanner in= new Scanner(System.in);
+        int t=in.nextInt();
+        for(int j=0;j<t;j++){
+            int n = in.nextInt();
+            int[] pos = new int[n + 1];
+            for (int i = 1; i <= n; i++) {
+                int x = in.nextInt();
+                pos[x] = i;
+            }
+            int curr = 1;
+            long ans = 0;
+            for (int i = n; i >= 1; i--) {
+                ans += Math.abs(curr - pos[i]);
+                curr = pos[i];
+            }
+            System.out.println(ans);
+        }
+    }
+    
+}
